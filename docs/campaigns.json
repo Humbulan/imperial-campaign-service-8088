@@ -1,0 +1,60 @@
+{
+  "count": 5,
+  "campaigns": [
+    {
+      "id": 5,
+      "title": "Tender Briefing 2026-12-15",
+      "channel": "whatsapp",
+      "payload": "*TENDER AUDIT & CLOSING WATCH (2026-12-15)*\n*1. 30/2026/2027* \u2014 Thulamela Local Municipality [conflict_and_missing_pdf]\n\u2022 Closing: 2026-12-10 (alt: 2027-01-04)\n\u2022 SCM: Thulamela SCM | Thohoyandou | 015-968-0000\n*2. SANBI G595/2026* \u2014 Vhembe District Municipality [date_conflict]\n\u2022 Closing: 2026-12-14 (alt: 2026-12-17)\n\u2022 SCM: Vhembe District SCM | Thohoyandou | 015-960-2000\n*3. THUL-EXTENSION-OF-VALIDITTY-\u2026* \u2014 Thulamela [ready]\n\u2022 Closing: 2026-12-16\n\u2022 SCM: Thulamela Local Municipality SCM | Thohoyandou",
+      "source_url": "http://127.0.0.1:8000/tenders/action-queue",
+      "status": "PUBLISHED",
+      "reviewer_note": "Published by dispatch_ready_8088.sh",
+      "created_at": "2026-12-15T11:00:43.791323+00:00",
+      "updated_at": "2026-12-15T11:09:27.416087+00:00"
+    },
+    {
+      "id": 4,
+      "title": "Tender Briefing 2026-12-15",
+      "channel": "whatsapp",
+      "payload": "*TENDER AUDIT & CLOSING WATCH (2026-12-15)*\n*1. 30/2026/2027* \u2014 Thulamela Local Municipality [conflict_and_missing_pdf]\n\u2022 Closing: 2026-12-10 (alt: 2027-01-04)\n\u2022 SCM: Thulamela SCM | Thohoyandou | 015-968-0000\n*2. SANBI G595/2026* \u2014 Vhembe District Municipality [date_conflict]\n\u2022 Closing: 2026-12-14 (alt: 2026-12-17)\n\u2022 SCM: Vhembe District SCM | Thohoyandou | 015-960-2000\n*3. THUL-EXTENSION-OF-VALIDITTY-\u2026* \u2014 Thulamela [ready]\n\u2022 Closing: 2026-12-16\n\u2022 SCM: Thulamela Local Municipality SCM | Thohoyandou",
+      "source_url": "http://127.0.0.1:8000/tenders/action-queue",
+      "status": "PUBLISHED",
+      "reviewer_note": "Published 2026-12-15 WhatsApp tender briefing",
+      "created_at": "2026-12-15T05:02:27.359336+00:00",
+      "updated_at": "2026-12-15T05:12:14.262323+00:00"
+    },
+    {
+      "id": 3,
+      "title": "Tender Briefing 2026-12-15",
+      "channel": "whatsapp",
+      "payload": "*TENDER AUDIT & CLOSING WATCH (2026-12-15)*\n*1. 30/2026/2027* \u2014 Thulamela Local Municipality [conflict_and_missing_pdf]\n\u2022 Closing: 2026-12-10 (alt: 2027-01-04)\n\u2022 SCM: Thulamela SCM | Thohoyandou | 015-968-0000\n*2. SANBI G595/2026* \u2014 Vhembe District Municipality [date_conflict]\n\u2022 Closing: 2026-12-14 (alt: 2026-12-17)\n\u2022 SCM: Vhembe District SCM | Thohoyandou | 015-960-2000\n*3. THUL-EXTENSION-OF-VALIDITTY-\u2026* \u2014 Thulamela [ready]\n\u2022 Closing: 2026-12-16\n\u2022 SCM: Thulamela Local Municipality SCM | Thohoyandou",
+      "source_url": "http://127.0.0.1:8000/tenders/action-queue",
+      "status": "REJECTED",
+      "reviewer_note": "Superseded by latest 2026-12-15 briefing",
+      "created_at": "2026-12-15T05:00:01.334415+00:00",
+      "updated_at": "2026-12-15T05:10:15.783909+00:00"
+    },
+    {
+      "id": 2,
+      "title": "Tender Briefing 2026-12-15",
+      "channel": "whatsapp",
+      "payload": "*TENDER AUDIT & CLOSING WATCH (2026-12-15)*\n*1. 30/2026/2027* \u2014 Thulamela Local Municipality [conflict_and_missing_pdf]\n\u2022 Closing: 2026-12-10 (alt: 2027-01-04)\n\u2022 SCM: Thulamela SCM | Thohoyandou | 015-968-0000\n*2. SANBI G595/2026* \u2014 Vhembe District Municipality [date_conflict]\n\u2022 Closing: 2026-12-14 (alt: 2026-12-17)\n\u2022 SCM: Vhembe District SCM | Thohoyandou | 015-960-2000\n*3. THUL-EXTENSION-OF-VALIDITTY-\u2026* \u2014 Thulamela [ready]\n\u2022 Closing: 2026-12-16\n\u2022 SCM: Thulamela Local Municipality SCM | Thohoyandou",
+      "source_url": "http://127.0.0.1:8000/tenders/action-queue",
+      "status": "REJECTED",
+      "reviewer_note": "Superseded by latest 2026-12-15 briefing",
+      "created_at": "2026-12-15T04:53:48.620096+00:00",
+      "updated_at": "2026-12-15T05:10:15.723862+00:00"
+    },
+    {
+      "id": 1,
+      "title": "Vhembe / Thulamela Tender Alert",
+      "channel": "whatsapp",
+      "payload": "New municipal tender logged \u2014 track via https://portals.humbuskim.dpdns.org/tracker.html",
+      "source_url": "https://portals.humbuskim.dpdns.org/tracker.html",
+      "status": "PUBLISHED",
+      "reviewer_note": "Published by dispatch_ready_8088.sh",
+      "created_at": "2026-12-14T17:58:19.290802+00:00",
+      "updated_at": "2026-12-14T18:00:54.137515+00:00"
+    }
+  ]
+}

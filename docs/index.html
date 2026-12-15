@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Campaign Service (8088) — GitHub Pages</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --pub: #166534;
+      --rej: #991b1b;
+      --pend: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    input, select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.9rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #1f2937;
+    }
+    .badge.PUBLISHED { background: var(--pub); color: #dcfce7; }
+    .badge.REJECTED { background: var(--rej); color: #fee2e2; }
+    .badge.PENDING_APPROVAL, .badge.READY_FOR_PUBLISH { background: var(--pend); color: #fef3c7; }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin: 0.75rem 0 0.5rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    a { color: var(--accent); font-size: 0.86rem; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Imperial Campaign Service (8088)</h1>
+        <div class="meta" id="summary">Loading campaign snapshot...</div>
+      </div>
+      <div class="meta">Static GitHub Pages View</div>
+    </header>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Filter title or payload..." />
+      <select id="statusFilter">
+        <option value="ALL">All statuses</option>
+        <option value="PUBLISHED">PUBLISHED</option>
+        <option value="PENDING_APPROVAL">PENDING_APPROVAL</option>
+        <option value="READY_FOR_PUBLISH">READY_FOR_PUBLISH</option>
+        <option value="REJECTED">REJECTED</option>
+      </select>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    let allItems = [];
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const filtered = allItems.filter(c => {
+        const matchesStatus = st === "ALL" || c.status === st;
+        const hay = `${c.title || ""} ${c.payload || ""} ${c.reviewer_note || ""}`.toLowerCase();
+        return matchesStatus && (!q || hay.includes(q));
+      });
+
+      document.getElementById("summary").textContent =
+        `Showing ${filtered.length} of ${allItems.length} campaigns`;
+
+      const list = document.getElementById("list");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card meta">No matching campaigns.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(c => `
+        <article class="card">
+          <div class="card-top">
+            <strong>#${esc(c.id)} — ${esc(c.title || "Untitled")}</strong>
+            <span class="badge ${esc(c.status)}">${esc(c.status || "UNKNOWN")}</span>
+          </div>
+          <div class="meta">Channel: ${esc(c.channel || "-")} | Updated: ${esc(c.updated_at || "-")}</div>
+          ${c.reviewer_note ? `<div class="meta">Reviewer note: ${esc(c.reviewer_note)}</div>` : ""}
+          <pre>${esc(c.payload || "")}</pre>
+          ${c.source_url ? `<a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer">Source link</a>` : ""}
+        </article>
+      `).join("");
+    }
+
+    fetch("./campaigns.json")
+      .then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(data => {
+        allItems = Array.isArray(data.campaigns) ? data.campaigns : [];
+        render();
+      })
+      .catch(err => {
+        document.getElementById("summary").textContent = "Failed to load campaigns.json: " + err.message;
+      });
+
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("statusFilter").addEventListener("change", render);
+  </script>
+</body>
+</html>
