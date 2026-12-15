@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+export PATH="/data/data/com.termux/files/home/go/bin:/data/data/com.termux/files/usr/bin:$PATH"
 set -euo pipefail
 
 API_BASE="${CAMPAIGN_API_BASE:-http://127.0.0.1:8088}"
