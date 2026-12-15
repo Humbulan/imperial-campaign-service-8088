@@ -54,10 +54,9 @@ dispatcher send it via WhatsApp.
 
 ## Known issues
 
-- `dispatch_ready_8088.sh` uses `wacli --config` — flag does not exist; should be `--store`
-- `WACLI_TARGET` unset → sends skipped silently
-- `|| true` after wacli masks send failures — campaign can be `PUBLISHED` without sending
-- Default `CAMPAIGN_ADMIN_KEY` / `WEBHOOK_HMAC_SECRET` are weak placeholders
+- Default `CAMPAIGN_ADMIN_KEY` / `WEBHOOK_HMAC_SECRET` are weak placeholders — must be set via env before exposing
+- Double-send risk: if wacli succeeds but `POST /campaigns/{id}/publish` fails, the campaign stays in `READY_FOR_PUBLISH` and will re-send on next dispatcher run — watch for `WARN sent … but failed to mark PUBLISHED` in logs
+- Dispatcher sends to a single `WACLI_TARGET` — no per-campaign recipient field yet
 
 ## Roadmap
 
